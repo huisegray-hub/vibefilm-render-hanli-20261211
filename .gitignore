@@ -1,0 +1,8 @@
+build/
+out/
+out-cloud/
+ref/
+style/
+__pycache__/
+*.pyc
+.env

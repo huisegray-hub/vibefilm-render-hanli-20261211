@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>韩立风萧炎</title>
+<style>
+@font-face{font-family:"Noto Serif SC";src:url("assets/fonts/NotoSerifSC-VF.ttf") format("truetype");font-weight:200 900;font-display:block;}
+@font-face{font-family:"Noto Sans SC";src:url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");font-weight:100 900;font-display:block;}
+html,body{margin:0;background:#120C18;overflow:hidden;width:1920px;height:1080px}
+canvas{display:block}
+</style>
+<script src="assets/kit.js"></script>
+<script src="assets/data.js"></script>
+<!-- 精灵：assets/sprites.js 列出存在的 src/sprite/<kind>.js（render.py 每次运行自动刷新）。缺文件不报错，画占位剪影 -->
+<script src="assets/sprites.js"></script>
+<script>
+(function () {
+  var ps = [];
+  (window.SPRITE_FILES || []).forEach(function (k) {
+    ps.push(new Promise(function (res) {
+      var s = document.createElement("script");
+      s.src = "src/sprite/" + k + ".js"; s.async = false;
+      s.onload = function () { res(); };
+      s.onerror = function () { (window.SPRITE_MISSING = window.SPRITE_MISSING || []).push(k); res(); };
+      document.head.appendChild(s);
+    }));
+  });
+  window.__spritesReady = Promise.all(ps);
+})();
+</script>
+<script src="src/sprite/player.js"></script>
+</head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="main.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/bg.js"></script>
+<script src="assets/hl.js"></script>
+<script src="scenes/s01.js"></script>
+<script src="scenes/s02.js"></script>
+<script src="scenes/s03.js"></script>
+<script src="scenes/s04.js"></script>
+<script src="scenes/s05.js"></script>
+<script src="scenes/s06.js"></script>
+<script src="scenes/s07.js"></script>
+<script src="scenes/s08.js"></script>
+<script src="scenes/s09.js"></script>
+<script src="scenes/s10.js"></script>
+<script>
+// index.html?demo 载入引擎演示场（out/check/engine/demo.js），不影响正片
+if (/[?&]demo\b/.test(location.search)) {
+  var s = document.createElement("script"); s.src = "out/check/engine/demo.js"; s.async = false; document.body.appendChild(s);
+}
+</script>
+</body></html>
